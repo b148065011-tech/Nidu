@@ -1,0 +1,387 @@
+{
+  "project": "Rural Emergency Medical Integration Platform",
+  "description": "FHIR-based sample data for a rural elderly heart disease patient using remote monitoring and emergency QR access.",
+  "resources": [
+    {
+      "resourceType": "Person",
+      "id": "person-grandma-001",
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "陳奶奶"
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1940-05-10",
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "0912345678",
+          "use": "mobile"
+        }
+      ],
+      "link": [
+        {
+          "target": {
+            "reference": "Patient/patient-grandma-001",
+            "type": "Patient",
+            "display": "陳奶奶（病人）"
+          }
+        },
+        {
+          "target": {
+            "reference": "RelatedPerson/family-son-001",
+            "type": "RelatedPerson",
+            "display": "陳奶奶家屬關係"
+          }
+        }
+      ]
+    },
+    {
+      "resourceType": "Patient",
+      "id": "patient-grandma-001",
+      "identifier": [
+        {
+          "system": "https://medical-platform.tw/patient-id",
+          "value": "PAT2001"
+        }
+      ],
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "陳奶奶"
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1940-05-10",
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "0912345678",
+          "use": "mobile"
+        }
+      ],
+      "address": [
+        {
+          "text": "台灣偏鄉地區"
+        }
+      ],
+      "managingOrganization": {
+        "reference": "Organization/hospital-rural-001",
+        "display": "偏鄉地區合作醫院"
+      },
+      "generalPractitioner": [
+        {
+          "reference": "Practitioner/doctor-001",
+          "display": "王醫師"
+        }
+      ],
+      "extension": [
+        {
+          "url": "https://medical-platform.tw/fhir/StructureDefinition/medical-history",
+          "valueString": "心臟病、高血壓"
+        },
+        {
+          "url": "https://medical-platform.tw/fhir/StructureDefinition/allergy-note",
+          "valueString": "青黴素過敏"
+        },
+        {
+          "url": "https://medical-platform.tw/fhir/StructureDefinition/current-medication-note",
+          "valueString": "Aspirin、Bisoprolol"
+        },
+        {
+          "url": "https://medical-platform.tw/fhir/StructureDefinition/emergency-qr-enabled",
+          "valueBoolean": true
+        }
+      ]
+    },
+    {
+      "resourceType": "Practitioner",
+      "id": "doctor-001",
+      "identifier": [
+        {
+          "system": "https://medical-platform.tw/doctor-id",
+          "value": "DOC1001"
+        }
+      ],
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "王醫師"
+        }
+      ],
+      "telecom": [
+        {
+          "system": "email",
+          "value": "doctor@example.com",
+          "use": "work"
+        }
+      ],
+      "qualification": [
+        {
+          "code": {
+            "text": "心臟內科醫師"
+          }
+        }
+      ]
+    },
+    {
+      "resourceType": "Organization",
+      "id": "hospital-rural-001",
+      "active": true,
+      "name": "偏鄉地區合作醫院"
+    },
+    {
+      "resourceType": "RelatedPerson",
+      "id": "family-son-001",
+      "patient": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "relationship": [
+        {
+          "text": "兒子"
+        }
+      ],
+      "name": [
+        {
+          "text": "陳先生"
+        }
+      ],
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "0988777666",
+          "use": "mobile"
+        }
+      ]
+    },
+    {
+      "resourceType": "Observation",
+      "id": "observation-bp-001",
+      "status": "final",
+      "category": [
+        {
+          "text": "vital-signs"
+        }
+      ],
+      "code": {
+        "text": "Blood Pressure"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "effectiveDateTime": "2026-03-28T08:00:00+08:00",
+      "valueString": "145/92"
+    },
+    {
+      "resourceType": "Observation",
+      "id": "observation-spo2-001",
+      "status": "final",
+      "category": [
+        {
+          "text": "vital-signs"
+        }
+      ],
+      "code": {
+        "text": "Blood Oxygen Saturation"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "effectiveDateTime": "2026-03-28T08:00:00+08:00",
+      "valueQuantity": {
+        "value": 94,
+        "unit": "%"
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "observation-bloodsugar-001",
+      "status": "final",
+      "category": [
+        {
+          "text": "laboratory"
+        }
+      ],
+      "code": {
+        "text": "Blood Sugar"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "effectiveDateTime": "2026-03-28T08:00:00+08:00",
+      "valueQuantity": {
+        "value": 128,
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "observation-heartrate-001",
+      "status": "final",
+      "category": [
+        {
+          "text": "vital-signs"
+        }
+      ],
+      "code": {
+        "text": "Heart Rate"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "effectiveDateTime": "2026-03-28T08:00:00+08:00",
+      "valueQuantity": {
+        "value": 88,
+        "unit": "beats/min"
+      }
+    },
+    {
+      "resourceType": "Encounter",
+      "id": "encounter-001",
+      "status": "finished",
+      "class": {
+        "code": "AMB",
+        "display": "ambulatory"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "participant": [
+        {
+          "individual": {
+            "reference": "Practitioner/doctor-001",
+            "display": "王醫師"
+          }
+        }
+      ],
+      "period": {
+        "start": "2026-03-25T10:00:00+08:00",
+        "end": "2026-03-25T10:30:00+08:00"
+      },
+      "reasonCode": [
+        {
+          "text": "心臟病定期追蹤"
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization/hospital-rural-001"
+      }
+    },
+    {
+      "resourceType": "Condition",
+      "id": "condition-001",
+      "clinicalStatus": {
+        "text": "active"
+      },
+      "verificationStatus": {
+        "text": "confirmed"
+      },
+      "code": {
+        "text": "心臟病"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "encounter": {
+        "reference": "Encounter/encounter-001"
+      }
+    },
+    {
+      "resourceType": "MedicationStatement",
+      "id": "medicationstatement-001",
+      "status": "active",
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "medicationCodeableConcept": {
+        "text": "Aspirin"
+      },
+      "effectivePeriod": {
+        "start": "2026-03-25"
+      }
+    },
+    {
+      "resourceType": "MedicationStatement",
+      "id": "medicationstatement-002",
+      "status": "active",
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "medicationCodeableConcept": {
+        "text": "Bisoprolol"
+      },
+      "effectivePeriod": {
+        "start": "2026-03-25"
+      }
+    },
+    {
+      "resourceType": "Communication",
+      "id": "communication-001",
+      "status": "completed",
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "sender": {
+        "reference": "Practitioner/doctor-001",
+        "display": "王醫師"
+      },
+      "recipient": [
+        {
+          "reference": "Patient/patient-grandma-001",
+          "display": "陳奶奶"
+        }
+      ],
+      "sent": "2026-03-28T09:00:00+08:00",
+      "payload": [
+        {
+          "contentString": "今天血壓偏高，請記得按時服藥並多休息。"
+        }
+      ]
+    },
+    {
+      "resourceType": "Flag",
+      "id": "flag-emergency-001",
+      "status": "active",
+      "category": [
+        {
+          "text": "emergency"
+        }
+      ],
+      "code": {
+        "text": "緊急醫療存取已啟用"
+      },
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      }
+    },
+    {
+      "resourceType": "DocumentReference",
+      "id": "emergency-access-log-001",
+      "status": "current",
+      "description": "緊急功能啟用紀錄",
+      "subject": {
+        "reference": "Patient/patient-grandma-001"
+      },
+      "date": "2026-03-29T14:20:00+08:00",
+      "author": [
+        {
+          "reference": "Practitioner/doctor-001",
+          "display": "急診值班醫師"
+        }
+      ],
+      "content": [
+        {
+          "attachment": {
+            "contentType": "text/plain",
+            "title": "Emergency Access Log",
+            "data": "55mC5LqO5aSW5Ye654++5pel5YCZ5YCS5Zyo6Lev6YKK5piP5pmC5YCS5Zyo55qE6ZaL5ZWf57Sa6YyE6YCy6KGM57ea5L2/55So77yM6ZaL5ZWf57Sa6YyE5Lq65ZOh6YCP6YGOQVIgQ29kZeW/l+mAn+WPluakl+eXheePs+OAgeeUqOiXpee0gOmMhOeQhuOAgeS4u+ayu+eUq+eUn+etieiyh+aWmeOAgg=="
+          }
+        }
+      ]
+    }
+  ]
+}
