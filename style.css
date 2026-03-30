@@ -1,0 +1,185 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial;
+    background: linear-gradient(to bottom, #dbeafe, #f0f9ff);
+}
+
+#app {
+    min-height: 100vh;
+}
+
+/* 手機框 */
+.phone {
+    width: 420px;
+    margin: auto;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* 上方欄 */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #3b82f6;
+    color: white;
+    font-weight: bold;
+}
+
+/* 主內容 */
+.content {
+    padding: 15px;
+}
+
+/* 卡片 */
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* 按鈕 */
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 主按鈕 */
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+}
+
+/* 次按鈕 */
+.btn-secondary {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+/* 灰色裝飾按鈕 */
+.btn-gray {
+    background: #cbd5e1;
+    color: #475569;
+}
+
+/* 危險按鈕 */
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+/* 全寬 */
+.btn-full {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* 輸入框 */
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    margin-top: 5px;
+}
+
+/* 網格（8個按鈕） */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* 功能按鈕 */
+.menu-btn {
+    height: 90px;
+    border-radius: 18px;
+    background: #e0f2fe;
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+    /* 灰色功能按鈕 */
+    .menu-btn.gray {
+        background: #e5e7eb;
+        color: #6b7280;
+    }
+
+/* QR區 */
+.qr-box {
+    height: 200px;
+    border: 2px dashed #94a3b8;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Chat */
+.chat-box {
+    height: 300px;
+    border-radius: 15px;
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.msg {
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin: 5px;
+    max-width: 70%;
+}
+
+    .msg.self {
+        background: #bfdbfe;
+        margin-left: auto;
+    }
+
+    .msg.other {
+        background: #f1f5f9;
+    }
+
+/* 標籤 */
+.tag {
+    display: inline-block;
+    background: #dbeafe;
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin: 3px;
+}
+
+/* 提示 */
+.notice {
+    background: #dcfce7;
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* 警告 */
+.warning {
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+/* 小字 */
+.small {
+    font-size: 12px;
+    color: #64748b;
+}
